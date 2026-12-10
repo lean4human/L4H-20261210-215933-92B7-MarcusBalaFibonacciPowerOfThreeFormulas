@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215933-92B7-MarcusBalaFibonacciPowerOfThreeFormulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_k$ be the Fibonacci numbers with $F_0=0$ and $F_1=1$. For each positive integer $n$, let $a(n)=3^{v_3(F_{4n})}$ be the highest power of three dividing $F_{4n}$. Here $v_3(m)$ is the exponent of $3$ in a positive integer $m$, and $\\sigma(m)=\\sum_{d\\mid m}d$ sums the positive divisors of $m$.\n\nProve both formulas for every positive integer $n$.\n\n$$\n\\begin{aligned}\na(n)&=3^{v_3(n)+1} && \\text{(Marcus)},\\\\\na(n)&=\\frac{\\sigma(3n)-\\sigma(n)}{\\sigma(3n)-3\\sigma(n)} && \\text{(Bala)}.\n\\end{aligned}\n$$\n\nThe exponent in Marcus's OEIS formula is the term of A051064, namely $v_3(3n)=v_3(n)+1$.",
+          "title": "Marcus and Bala formulas for the highest power of three in Fibonacci numbers",
+          "value": "The formulas determine the exact power of three in Fibonacci numbers at indices divisible by four and express that same power as a quotient formed from sums of divisors."
+        },
+        "zh": {
+          "statement": "设 $F_k$ 为斐波那契数，其中 $F_0=0$、$F_1=1$。对每个正整数 $n$，记 $a(n)=3^{v_3(F_{4n})}$ 为整除 $F_{4n}$ 的三的最高幂。这里 $v_3(m)$ 表示正整数 $m$ 的素因子 $3$ 的指数，$\\sigma(m)=\\sum_{d\\mid m}d$ 表示 $m$ 的所有正约数之和。\n\n证明对每个正整数 $n$，以下两个公式都成立。\n\n$$\n\\begin{aligned}\na(n)&=3^{v_3(n)+1} && \\text{(Marcus)},\\\\\na(n)&=\\frac{\\sigma(3n)-\\sigma(n)}{\\sigma(3n)-3\\sigma(n)} && \\text{(Bala)}.\n\\end{aligned}\n$$\n\nMarcus 在 OEIS 公式中使用的指数是 A051064 的第 $n$ 项，即 $v_3(3n)=v_3(n)+1$。",
+          "title": "斐波那契数中三的最高幂的 Marcus 与 Bala 公式",
+          "value": "这两个公式确定了下标为四的倍数的斐波那契数中三的最高幂，并用约数和构成的商表示同一个幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Marcus",
+          "Peter Bala"
+        ],
+        "locator": "OEIS A074724, FORMULA, Marcus entry dated 17 May 2022 and Bala divisor-sum quotient dated 10 June 2022. See OFFSET for the starting index.",
+        "path": "README.md",
+        "prior_credit": "Benoit Cloitre submitted A074724 in 2002. The entry also lists the valuation formula in prime-power form without an individual attribution. The Trureturing dossier credits Lengyel's 1995 general Fibonacci valuation theorem for prior coverage of the Marcus formula.",
+        "revision": "6a37881925fac5db680326a310187fefd387b09c",
+        "sha256": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37"
+      },
+      "state": "preparing",
+      "target_digest": "12150fb9b4cf89dcf0392d90d3b8d1c72e0e6cb2800aaa8e9f85d3e1e11e320b"
+    }
+  }
 }
