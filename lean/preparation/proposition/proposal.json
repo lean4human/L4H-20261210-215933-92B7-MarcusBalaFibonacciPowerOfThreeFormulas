@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_k$ be the Fibonacci numbers with $F_0=0$ and $F_1=1$. For each positive integer $n$, let $a(n)=3^{v_3(F_{4n})}$ be the highest power of three dividing $F_{4n}$. Here $v_3(m)$ is the exponent of $3$ in a positive integer $m$, and $\\sigma(m)=\\sum_{d\\mid m}d$ sums the positive divisors of $m$.",
+      "id": "sequence-definition",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove both formulas for every positive integer $n$.",
+      "id": "positive-index",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)&=3^{v_3(n)+1} && \\text{(Marcus)},\\\\\na(n)&=\\frac{\\sigma(3n)-\\sigma(n)}{\\sigma(3n)-3\\sigma(n)} && \\text{(Bala)}.\n\\end{aligned}\n$$\n\nThe exponent in Marcus's OEIS formula is the term of A051064, namely $v_3(3n)=v_3(n)+1$.",
+      "id": "marcus-valuation",
+      "lean_fragment": "let a := 3 ^ padicValNat 3 (Nat.fib (4 * n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$. Bala's quotient is taken in the rational numbers. Its denominator is positive for every $n\\ge 1$, so the Lean statement writes the identity as $a(n)(\\sigma(3n)-3\\sigma(n))=\\sigma(3n)-\\sigma(n)$ using natural-number subtraction.",
+      "id": "bala-quotient",
+      "lean_fragment": "a = 3 ^ (padicValNat 3 n + 1) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a37881925fac5db680326a310187fefd387b09c",
+  "reading": {
+    "en": {
+      "contribution": "At each positive index the target gives the precise power of three from the valuation of the index and expresses the same power as a quotient of divisor sums. The formal statement multiplies through by the positive denominator.",
+      "credit": "Benoit Cloitre submitted the sequence in 2002. Michel Marcus proposed the valuation formula in May 2022 and Peter Bala proposed the divisor sum quotient in June 2022. The Trureturing dossier credits Lengyel’s 1995 valuation theorem for earlier coverage of the Marcus formula. The fixed Trureturing Blueprint records a proof of both formulas.",
+      "motivation": "The sequence records the highest power of three dividing Fibonacci numbers at indices divisible by four. Its exact values connect Fibonacci divisibility with sums of divisors.",
+      "statement": "Let $F_k$ be the Fibonacci numbers with $F_0=0$ and $F_1=1$. For each positive integer $n$, let $a(n)=3^{v_3(F_{4n})}$ be the highest power of three dividing $F_{4n}$. Here $v_3(m)$ is the exponent of $3$ in a positive integer $m$, and $\\sigma(m)=\\sum_{d\\mid m}d$ sums the positive divisors of $m$.\n\nProve both formulas for every positive integer $n$.\n\n$$\n\\begin{aligned}\na(n)&=3^{v_3(n)+1} && \\text{(Marcus)},\\\\\na(n)&=\\frac{\\sigma(3n)-\\sigma(n)}{\\sigma(3n)-3\\sigma(n)} && \\text{(Bala)}.\n\\end{aligned}\n$$\n\nThe exponent in Marcus's OEIS formula is the term of A051064, namely $v_3(3n)=v_3(n)+1$.",
+      "title": "Marcus and Bala formulas for the highest power of three in Fibonacci numbers"
+    },
+    "zh": {
+      "contribution": "对每个正整数下标，第一条公式用下标中因子三的指数确定三的最高幂，第二条把同一个幂表示为约数和构成的商。形式化陈述通过乘去正分母来表达商式。",
+      "credit": "Benoit Cloitre 于二零零二年提交该数列。Michel Marcus 于二零二二年五月提出赋值公式，Peter Bala 于同年六月提出约数和商式。Trureturing 档案记载 Lengyel 一九九五年的赋值定理已涵盖 Marcus 公式。固定版本的 Trureturing Blueprint 登记了两条公式的证明。",
+      "motivation": "这个数列记录下标为四的倍数的斐波那契数所含的三的最高幂。确定这个幂的大小，把斐波那契数的整除性质与正约数之和联系起来。",
+      "statement": "设 $F_k$ 为斐波那契数，其中 $F_0=0$、$F_1=1$。对每个正整数 $n$，记 $a(n)=3^{v_3(F_{4n})}$ 为整除 $F_{4n}$ 的三的最高幂。这里 $v_3(m)$ 表示正整数 $m$ 的素因子 $3$ 的指数，$\\sigma(m)=\\sum_{d\\mid m}d$ 表示 $m$ 的所有正约数之和。\n\n证明对每个正整数 $n$，以下两个公式都成立。\n\n$$\n\\begin{aligned}\na(n)&=3^{v_3(n)+1} && \\text{(Marcus)},\\\\\na(n)&=\\frac{\\sigma(3n)-\\sigma(n)}{\\sigma(3n)-3\\sigma(n)} && \\text{(Bala)}.\n\\end{aligned}\n$$\n\nMarcus 在 OEIS 公式中使用的指数是 A051064 的第 $n$ 项，即 $v_3(3n)=v_3(n)+1$。",
+      "title": "斐波那契数中三的最高幂的 Marcus 与 Bala 公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215933-92B7-MarcusBalaFibonacciPowerOfThreeFormulas",
+  "review_scope": {
+    "boundary_cases": "The index one is included and gives three in each original identity. The guard excludes zero, where Lean uses a totalized valuation at zero.",
+    "correspondence": {
+      "conclusion": "The first conjunct gives the exact power of three. The second multiplies the sequence value by the quotient denominator and equates the result to the numerator.",
+      "correspondence": "The A051064 exponent is the valuation of three times the index. The positive denominator makes the natural product equality equivalent to the original rational quotient.",
+      "definitions": "The local Lean term uses the natural Fibonacci number at four times the index and the prime valuation at three. The first divisor sum function supplies the terms of the quotient.",
+      "hypotheses": "The index is a positive natural number. The quotient denominator is positive throughout that range, as shown in the fixed upstream proof.",
+      "reviewer": "site-review-0JVLoBkvBWEx5V5qxJ964J9RDMn_JgbVl7LuBlvu0II",
+      "scope": "The source obligations are the two signed main formulas. The unsigned prime power formula is equivalent to the valuation equality. The adjacent A088838 rewrite fails at the first index.",
+      "source_statement": "OEIS A074724 defines the sequence and contains the individually signed valuation and divisor sum conjectures from 2022. The frozen manuscript asks for both equalities."
+    },
+    "dependencies": "The target imports Mathlib for natural Fibonacci numbers, natural prime valuations and the first divisor sum function. The fixed upstream theorem proves both equalities.",
+    "domains": "The index, Fibonacci values, prime valuations, powers and divisor sums are natural numbers. The original quotient takes values in the rationals.",
+    "nonvacuity": "The index one satisfies the premise. Its quotient denominator is one, and the fixed proof gives positivity at every admissible index.",
+    "preparer": "site-publication-6a37881925fac5db680326a310187fefd387b09c",
+    "reviewer": "site-review-0JVLoBkvBWEx5V5qxJ964J9RDMn_JgbVl7LuBlvu0II",
+    "source_sha256": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37",
+    "target_digest": "12150fb9b4cf89dcf0392d90d3b8d1c72e0e6cb2800aaa8e9f85d3e1e11e320b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Marcus",
+      "Peter Bala"
+    ],
+    "locator": "OEIS A074724, FORMULA, Marcus entry dated 17 May 2022 and Bala divisor-sum quotient dated 10 June 2022. See OFFSET for the starting index.",
+    "path": "README.md",
+    "prior_credit": "Benoit Cloitre submitted A074724 in 2002. The entry also lists the valuation formula in prime-power form without an individual attribution. The Trureturing dossier credits Lengyel's 1995 general Fibonacci valuation theorem for prior coverage of the Marcus formula.",
+    "revision": "6a37881925fac5db680326a310187fefd387b09c",
+    "sha256": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37"
+  },
+  "source_digest": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37",
+  "sources": {
+    "README.md": {
+      "sha256": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.Fib.Lemmas\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.NumberTheory.ArithmeticFunction.Misc\n\nopen scoped ArithmeticFunction.sigma\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    let a := 3 ^ padicValNat 3 (Nat.fib (4 * n))\n    a = 3 ^ (padicValNat 3 n + 1) ∧\n      a * (σ 1 (3 * n) - 3 * σ 1 n) = σ 1 (3 * n) - σ 1 n\n",
+    "state": "preparing",
+    "target_digest": "12150fb9b4cf89dcf0392d90d3b8d1c72e0e6cb2800aaa8e9f85d3e1e11e320b"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这两个公式确定了下标为四的倍数的斐波那契数中三的最高幂，并用约数和构成的商表示同一个幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one is included and gives three in each original identity. The guard excludes zero, where Lean uses a totalized valuation at zero.",
+        "correspondence": {
+          "conclusion": "The first conjunct gives the exact power of three. The second multiplies the sequence value by the quotient denominator and equates the result to the numerator.",
+          "correspondence": "The A051064 exponent is the valuation of three times the index. The positive denominator makes the natural product equality equivalent to the original rational quotient.",
+          "definitions": "The local Lean term uses the natural Fibonacci number at four times the index and the prime valuation at three. The first divisor sum function supplies the terms of the quotient.",
+          "hypotheses": "The index is a positive natural number. The quotient denominator is positive throughout that range, as shown in the fixed upstream proof.",
+          "reviewer": "site-review-0JVLoBkvBWEx5V5qxJ964J9RDMn_JgbVl7LuBlvu0II",
+          "scope": "The source obligations are the two signed main formulas. The unsigned prime power formula is equivalent to the valuation equality. The adjacent A088838 rewrite fails at the first index.",
+          "source_statement": "OEIS A074724 defines the sequence and contains the individually signed valuation and divisor sum conjectures from 2022. The frozen manuscript asks for both equalities."
+        },
+        "dependencies": "The target imports Mathlib for natural Fibonacci numbers, natural prime valuations and the first divisor sum function. The fixed upstream theorem proves both equalities.",
+        "domains": "The index, Fibonacci values, prime valuations, powers and divisor sums are natural numbers. The original quotient takes values in the rationals.",
+        "evidence": {
+          "audit_sha256": "c017deb356f194a6b3cda01acd1aeb1775d31a71a1cb5d6164b4440763a393b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edcb1dd0d067c2ae2beed369aeef239ea2d75ffd2c805c004ea4cce6dd64bba4"
+        },
+        "nonvacuity": "The index one satisfies the premise. Its quotient denominator is one, and the fixed proof gives positivity at every admissible index.",
+        "preparer": "site-publication-6a37881925fac5db680326a310187fefd387b09c",
+        "reviewer": "site-review-0JVLoBkvBWEx5V5qxJ964J9RDMn_JgbVl7LuBlvu0II",
+        "source_sha256": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37",
+        "target_digest": "12150fb9b4cf89dcf0392d90d3b8d1c72e0e6cb2800aaa8e9f85d3e1e11e320b"
+      },
       "source": {
         "authors": [
           "Michel Marcus",
@@ -35,7 +59,7 @@
         "revision": "6a37881925fac5db680326a310187fefd387b09c",
         "sha256": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12150fb9b4cf89dcf0392d90d3b8d1c72e0e6cb2800aaa8e9f85d3e1e11e320b"
     }
   }

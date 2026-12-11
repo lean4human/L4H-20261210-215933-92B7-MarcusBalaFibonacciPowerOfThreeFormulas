@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the fourth Fibonacci number is three. The positivity guard excludes index zero.",
+      "clause": "sequence-definition",
+      "conclusion": "The local value represents the highest power of three dividing the Fibonacci number at four times the index.",
+      "definitions": "The natural Fibonacci sequence starts at zero and one. The local value raises three to the valuation of the Fibonacci number at four times the index.",
+      "dependencies": "Mathlib supplies the natural Fibonacci sequence and natural prime valuation. The first divisor sum function supplies the sum over positive divisors in the second equality.",
+      "hypotheses": "A positive index gives a positive Fibonacci argument, so the valuation has its ordinary divisibility interpretation.",
+      "nonvacuity": "At the first index the Fibonacci value is three and the valuation is one, so the local value is three.",
+      "quantifiers": "The local sequence value is determined at each positive natural index and used in both conclusions.",
+      "scope_and_credit": "Benoit Cloitre submitted A074724 in 2002. Its sequence name provides this definition, and the signed formula entries identify the conjecture proposers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset starts at one, which is included. Zero lies outside the sequence and the guarded Lean obligation.",
+      "clause": "positive-index",
+      "conclusion": "The guarded conjunction requires the Marcus and Bala equalities at the same arbitrary positive index.",
+      "definitions": "The natural index is the same sequence index used in the offset and in the Fibonacci subscript.",
+      "dependencies": "The original offset fixes the first index. The natural quantifier and its strict positivity guard are explicit in the target.",
+      "hypotheses": "Positive index is the sole premise. The fixed proof establishes the quotient denominator condition for this whole domain.",
+      "nonvacuity": "The premise holds at one and every successor, including both multiples of three and indices coprime to three.",
+      "quantifiers": "The natural universal quantifier with its positivity guard applies to the entire conjunction.",
+      "scope_and_credit": "Both signed conjecture entries are read on the positive index domain of Cloitre’s sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the index valuation is zero, so the exponent on the right is one and both powers equal three.",
+      "clause": "marcus-valuation",
+      "conclusion": "The first conjunct equates the highest dividing power with three raised to the index valuation plus one.",
+      "definitions": "The A051064 term is the valuation of three times the index, which equals the index valuation increased by one.",
+      "dependencies": "The A051064 link in the original formula identifies the exponent. The first conjunct of the fixed declaration uses the same valuation plus one.",
+      "hypotheses": "With the positive index and fixed prime three, the index and its triple have the usual finite prime valuations.",
+      "nonvacuity": "The domain contains indices with valuation zero and indices with positive valuation, and the equality covers both.",
+      "quantifiers": "The equality of powers holds under the common universal quantifier at every positive natural index.",
+      "scope_and_credit": "Michel Marcus signed this entry on 17 May 2022. The unsigned prime power formula is equivalent. The Trureturing dossier credits Lengyel’s earlier valuation theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the divisor sums at one and three are one and four, giving numerator three and denominator one.",
+      "clause": "bala-quotient",
+      "conclusion": "The second conjunct multiplies the sequence value by the full denominator and equals the numerator. The positive denominator implies both differences agree with ordinary subtraction and permits division in the rationals.",
+      "definitions": "The numerator is the divisor sum at the triple minus the sum at the index. The denominator subtracts three times the latter sum from the former.",
+      "dependencies": "The A000203 link specifies the first divisor sum function. The fixed declaration proves the product form, with denominator positivity established inside its proof.",
+      "hypotheses": "The fixed proof identifies the denominator as the positive divisor sum of the index after removing all powers of three.",
+      "nonvacuity": "The denominator is positive at every admitted index, so the natural product equality tests the rational quotient throughout the domain.",
+      "quantifiers": "The second equality is required for every positive natural index under the same guard as the first.",
+      "scope_and_credit": "Peter Bala signed the quotient conjecture on 10 June 2022. The adjacent A088838 rewrite fails at one. The frozen obligation is the explicitly conjectured quotient.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edcb1dd0d067c2ae2beed369aeef239ea2d75ffd2c805c004ea4cce6dd64bba4",
+  "repository": "lean4human/L4H-20261210-215933-92B7-MarcusBalaFibonacciPowerOfThreeFormulas",
+  "reviewer_operation": "site-review-0JVLoBkvBWEx5V5qxJ964J9RDMn_JgbVl7LuBlvu0II",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence name and offset in A074724 supply the definition and positive domain. The two independently signed 2022 conjectures specify the two conjuncts. The A051064 and A000203 links give the exponent and divisor sum. The positive denominator verified in the fixed upstream proof allows the rational quotient to be written as the natural product equality. The unsigned prime power formula expresses the same valuation equality. The adjacent A088838 sentence is presented as a rewrite and fails at the first index. Both main conjecture formulas are covered by the frozen manuscript and the fixed result.",
+  "source_digest": "b6426c445d5db06807e90ee64b09176f8edfc92032ae974565ee577029d17d37",
+  "target_id": "proposition"
+}
